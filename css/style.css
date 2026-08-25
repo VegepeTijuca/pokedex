@@ -1,0 +1,55 @@
+/* style reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* header */
+header {
+    background-color: rgb(182, 15, 15);
+}
+
+/* ordenação dos itens */
+.grid-container {
+    background-color: rgb(71, 71, 71);
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(150px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+/* estilo dos cards */
+.card {
+    background-color: rgb(178, 31, 31);
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+}
+
+/* estilo da paginação */
+.pagination-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+    background-color: rgb(198, 33, 33);
+} 
+.pagination-simple {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+}
+
+.pagination-container button {
+  padding: 12px 12px;
+  cursor: pointer;
+}
+
+.pagination-container button.active {
+  background: #007bff;
+  color: white;
+  border: none;
+}

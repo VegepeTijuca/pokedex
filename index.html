@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dexplorer</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <header>
@@ -12,17 +13,32 @@
     </header>
     
     <main>
-        <div class="grid">
-            <div class="card">
-                <p class="pokemonName">Nome</p>
-                <p class="id">#ID</p>
-                <img src="#" alt="pokemonImg">
-                <div class="types">
-                    #
-                </div>
 
+        <!-- grid com os pokémon -->
+        <div class="grid-container">
+            <!-- área onde os card vão ser renderizados -->
+        </div>
+
+        <!-- paginação -->
+        <div class="pagination-container">
+            <div class="pagination-simple">
+                <!-- última página / páginas numeradas / input de página / próxima página -->
+                <button class="pagination-previous-page">&lt;</button>
+                <button class="pagination-button">1</button>
+                <input type="number" class="pagination-input"></input>
+                <button class="pagination-next-page">&gt;</button>
+            </div>
+
+            <div class="pagination-advanced">
+                <!-- primera página / retornar geração / avançar geração / última página -->
+                <button class="pagination-first-page">&lt;&lt;</button>
+                <button class="pagination-previous-generation">&lt; &#x1F5FA</button>
+                <button class="pagination-next-generation">&#x1F5FA &gt;</button>
+                <button class="pagination-last-page pagination-button">&gt;&gt;</button>
             </div>
         </div>
+
+        <script src="js/api.js"></script>
     </main>
 </body>
 </html>
