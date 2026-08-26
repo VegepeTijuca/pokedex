@@ -1,8 +1,14 @@
+@font-face {
+    font-family: 'pokemon';
+    src: url('../assets/fonts/Pokemon\ Classic.ttf') format('truetype');
+}
+
 /* style reset */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    
 }
 
 /* header */
@@ -11,10 +17,19 @@ header {
 }
 
 /* ordenação dos itens */
-.grid-container {
+.pokedex-container {
     background-color: rgb(71, 71, 71);
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(150px, 1fr));
+    font-family: pokemon, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.flex-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
     gap: 20px;
     padding: 20px;
 }
@@ -22,9 +37,12 @@ header {
 /* estilo dos cards */
 .card {
     background-color: rgb(178, 31, 31);
+    display: grid;
     border-radius: 10px;
     text-align: center;
     cursor: pointer;
+    width: 150px;
+    height: 200px;
 }
 
 /* estilo da paginação */
@@ -35,7 +53,18 @@ header {
     align-items: center;
     align-content: center;
     background-color: rgb(198, 33, 33);
-} 
+    gap: 10px;
+    padding: 10px;
+}
+
+.pagination-container div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+    gap: 10px;
+}
+
 .pagination-simple {
     display: flex;
     justify-content: center;
@@ -43,13 +72,55 @@ header {
     align-content: center;
 }
 
+/* escondem setas do tipo number */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+}
+input[type=number] {
+    -moz-appearance:textfield;
+}
+
 .pagination-container button {
   padding: 12px 12px;
   cursor: pointer;
+  background: #ffef13;
+  border: none;
+  border-radius: 5px;
+  width: 50px;
+  height: 50px;
 }
+
+.pagination-container input {
+    padding: 12px 12px;
+    border: none;
+    border-radius: 5px;
+    width: 50px;
+    height: 50px;
+    text-align: center;
+    align-self: center;
+}
+
 
 .pagination-container button.active {
   background: #007bff;
   color: white;
   border: none;
+  border-radius: 5px;
+}
+
+/* estilo dos elementos dos cards */
+.types-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: right;
+    align-items: end;
+    flex-shrink: 0;
+    border-radius: 10px;
+    padding: 5px;
+    gap: 5px;
+}
+
+.type-icon {
+    width: 60%;
 }

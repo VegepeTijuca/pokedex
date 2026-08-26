@@ -1,6 +1,9 @@
 // configurações da API
 const URL = "https://pokeapi.co/api/v2/"
 
+export {fetchPokemonDetail, fetchPokemonList, fetchTypeDetail, createCard, renderPokemonGrid };
+
+// busca dados do Pokémon na API pelo nome ou ID
 async function fetchPokemonDetail(nameOrId) {
     let endpoint = `${URL}/pokemon/${nameOrId}`
 
@@ -30,7 +33,6 @@ async function fetchPokemonDetail(nameOrId) {
 
         }
 
-        console.log("Dados do Pokémon:", pokemonInfo);
         return pokemonInfo;
 
     } catch (error) {
@@ -38,6 +40,7 @@ async function fetchPokemonDetail(nameOrId) {
     }
 }
 
+// busca de 20 em 20 pokémon na API pra exibir na tela
 async function fetchPokemonList(offset = 0, limit = 20) {
     try {
         const response = await fetch(`${URL}/pokemon?offset=${offset}&limit=${limit}`)
@@ -48,58 +51,69 @@ async function fetchPokemonList(offset = 0, limit = 20) {
     }
 }
 
-function formatTypes(types) {
-    return types.map(typeInfo => typeInfo.type.name).join(" / ")
+// busca dados dos tipos dos pokémon na API pelo nome do tipo
+async function fetchTypeDetail(types) {
+    let endpoint = `${URL}/type/${types}`
+
+    try {
+           const response = await fetch(endpoint);
+           const data = await response.json();
+
+           const typeDetail = {
+                name: data.name,
+                // dados de fraqueza, força e resistência do tipo
+                resistantAgainst: data.damage_relations.half_damage_from.map(t => t.name),
+                weakAgainst: data.damage_relations.double_damage_from.map(t => t.name),
+                notVeryEffective: data.damage_relations.half_damage_to.map(t => t.name),
+                superEffective: data.damage_relations.double_damage_to.map(t => t.name),
+                ineffective: data.damage_relations.no_damage_from.map(t => t.name),
+
+
+                // sprite do tipo (gen 9)
+                sprite: data.sprites['generation-ix']['scarlet-violet'].name_icon,
+           }
+           
+           return typeDetail;
+    } catch (error) {
+        console.error("Erro ao buscar o tipo:", error);
+    }
 }
 
-function createCard(pokemon) {
-    const typesText = pokemon.types.map(t => t.type.name).join(', ')
+async function createCard(pokemon) {
+    const typeData = await Promise.all(pokemon.types.map(t => fetchTypeDetail(t.type.name)));
 
-    return `
+    const typesHTML = typeData.map(t => `<img class="type-icon" src="${t.sprite}" alt="Tipo ${t.name}">`).join("");
+
+    const card = `
         <div class="card">
             <p class="pokemon-name">${pokemon.name}</p>
-            <p class="id">ID: ${pokemon.id}</p>
+            <p class="id">#${pokemon.id}</p>
             <img src="${pokemon.sprite}" alt="${pokemon.name}">
-            <div class="types">
-                ${typesText}
+            <div class="types-container">
+                ${typesHTML}
             </div>
         </div>
     `
+    return card
 }
 
 async function renderPokemonGrid(list) {
-    const gridContainer = document.querySelector(".grid-container")
+    const gridContainer = document.querySelector(".flex-container")
 
     let allCards = "";
 
     for (const item of list) {
+
         const pokemon = item.url ? await fetchPokemonDetail(item.name) : item;
-        allCards += createCard(pokemon);
 
-
+        if (!pokemon || pokemon.id > 1025) {
+            continue;
+        }
+        allCards += await createCard(pokemon);
     }
 
     gridContainer.innerHTML = allCards;
 }
 
-document.addEventListener("DOMContentLoaded", renderPokemonGrid);
 
-// Estado da aplicação
-let currentPage = 0;
-const LIMIT = 20;
 
-async function goToPage(page) {
-    currentPage = page;
-    const offset = currentPage * LIMIT;
-
-    // 1. Busca a lista com o offset atual
-    const pokemonList = await fetchPokemonList(offset, LIMIT);
-
-    // 2. Passa a lista para o renderizador
-    await renderPokemonGrid(pokemonList);
-}
-
-// Inicializa a aplicação na primeira página (página 0)
-document.addEventListener("DOMContentLoaded", () => {
-    goToPage(0);
-});
