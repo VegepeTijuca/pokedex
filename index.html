@@ -13,24 +13,41 @@
     </header>
     
     <main>
+        <div class="modal">
+            <div class="card-header">
+                        <p class="pokemon-name">${pokemon.name}</p>
+                        <p class="id">#${pokemon.id}</p>
+                    </div>
+                    
+        </div>
 
         <div class="pokedex-container">
             <div class="search-container">
                 <input type="text" class="search-input" placeholder="Digite o nome ou ID do Pokémon">
-                <button class="search-button">Buscar</button>
             </div>
 
             <!-- grid com os pokémon -->
             <div class="flex-container">
                 <!-- área onde os card vão ser renderizados -->
-                 <!-- modelo do card:
-                  <div class="card">
-                <p class="pokemon-name">${pokemon.name}</p>
-                <p class="id">#${pokemon.id}</p>
-                <img src="${pokemon.sprite}" alt="${pokemon.name}">
-                <div class="types-container">
-                    ${typesHTML}
+
+                <!-- modelo do card:
+
+                <div class="card">
+                    <div class="card-header">
+                        <p class="pokemon-name">${pokemon.name}</p>
+                        <p class="id">#${pokemon.id}</p>
+                    </div>
+                    <div class="favorite-button-container">
+                        <button class="favorite-button" ">
+                            <img src="../assets/images/normal.png" alt="Favoritar" class="favorite-icon">
+                        </button>
+                    </div>
+                    <img src="${pokemon.sprite}" alt="${pokemon.name}" class="pokemon-sprite">
+                    <div class="types-container">
+                        ${typesHTML}
+                    </div>
                 </div>
+
                 -->
             
             </div>
@@ -42,12 +59,13 @@
                 <!-- última página / páginas numeradas / input de página / próxima página -->
                  <button class="pagination-first-page">&lt;&lt;</button>
                 <button class="pagination-previous-page">&lt;</button>
-                <button class="pagination-button">1</button>
                 <input type="number" class="pagination-input"></input>
                 <button class="pagination-next-page">&gt;</button>
                 <button class="pagination-last-page pagination-button">&gt;&gt;</button>
             </div>
         </div>
+
+        
 
         <script type="module" src="js/api.js"></script>
         <script type="module" src="js/ui.js"></script>

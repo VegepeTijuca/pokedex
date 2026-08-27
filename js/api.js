@@ -1,7 +1,7 @@
 // configurações da API
 const URL = "https://pokeapi.co/api/v2/"
 
-export {fetchPokemonDetail, fetchPokemonList, fetchTypeDetail, createCard, renderPokemonGrid };
+export {fetchPokemonDetail, fetchPokemonList, fetchTypeDetail};
 
 // busca dados do Pokémon na API pelo nome ou ID
 async function fetchPokemonDetail(nameOrId) {
@@ -19,7 +19,7 @@ async function fetchPokemonDetail(nameOrId) {
         const pokemonInfo = {
             name: data.name,
             id: data.id,
-            sprite: data.sprites.front_default,
+            sprite: data.sprites.other['official-artwork'].front_default,
             types: data.types,
             height: data.height,
             weight: data.weight,
@@ -79,41 +79,7 @@ async function fetchTypeDetail(types) {
     }
 }
 
-async function createCard(pokemon) {
-    const typeData = await Promise.all(pokemon.types.map(t => fetchTypeDetail(t.type.name)));
 
-    const typesHTML = typeData.map(t => `<img class="type-icon" src="${t.sprite}" alt="Tipo ${t.name}">`).join("");
-
-    const card = `
-        <div class="card">
-            <p class="pokemon-name">${pokemon.name}</p>
-            <p class="id">#${pokemon.id}</p>
-            <img src="${pokemon.sprite}" alt="${pokemon.name}">
-            <div class="types-container">
-                ${typesHTML}
-            </div>
-        </div>
-    `
-    return card
-}
-
-async function renderPokemonGrid(list) {
-    const gridContainer = document.querySelector(".flex-container")
-
-    let allCards = "";
-
-    for (const item of list) {
-
-        const pokemon = item.url ? await fetchPokemonDetail(item.name) : item;
-
-        if (!pokemon || pokemon.id > 1025) {
-            continue;
-        }
-        allCards += await createCard(pokemon);
-    }
-
-    gridContainer.innerHTML = allCards;
-}
 
 
 

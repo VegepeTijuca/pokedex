@@ -11,6 +11,14 @@
     
 }
 
+body {
+    background-color: rgb(238, 238, 238);
+    font-family: pokemon, sans-serif;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
 /* header */
 header {
     background-color: rgb(182, 15, 15);
@@ -32,17 +40,6 @@ header {
     flex-wrap: wrap;
     gap: 20px;
     padding: 20px;
-}
-
-/* estilo dos cards */
-.card {
-    background-color: rgb(178, 31, 31);
-    display: grid;
-    border-radius: 10px;
-    text-align: center;
-    cursor: pointer;
-    width: 150px;
-    height: 200px;
 }
 
 /* estilo da paginação */
@@ -109,18 +106,98 @@ input[type=number] {
   border-radius: 5px;
 }
 
+/* estilo dos cards */
+.card {
+    background-color: rgb(178, 31, 31);
+    display: grid;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    grid-template-columns: 1fr 1fr auto;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    width: 200px;
+    height: 250px;
+}
+
 /* estilo dos elementos dos cards */
-.types-container {
+
+/* nome e id */
+.card-header {
     display: flex;
     flex-direction: column;
-    justify-content: right;
-    align-items: end;
+    justify-content: start;
+    text-align: start;
+    padding-left: 10px;
+    grid-column: 1 / span 2;
+    grid-row: 1;
+}
+
+.pokemon-name {
+    font-size: 1rem;
+    text-wrap: wrap;
+    font-weight: bold;
+    color: white;
+}
+
+.id {
+    font-size: 0.5rem;
+    color: rgb(0, 0, 0);
+}
+
+/* botão de favorito */
+.favorite-button-container {
+    grid-column: 3 / span 1;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card button.favorite-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.card button.favorite-button .favorite-icon {
+    width: 40px;
+    height: 40px;
+}
+
+.card button.favorite-button .favorite-icon.favorited {
+    
+}
+
+/* imagem do pokémon */
+.pokemon-sprite {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: 90%;
+    object-fit: contain;
+    display: block;
+    margin: auto;
+    text-align: center;
+    grid-column: 1 / -1;
+    grid-row: 2;
+}
+
+/* tipos */
+.types-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
     flex-shrink: 0;
     border-radius: 10px;
     padding: 5px;
     gap: 5px;
+    grid-column: 1 / -1;
+    grid-row: 3;
 }
 
 .type-icon {
-    width: 60%;
+    width: 70px;
+    height: auto;
+    min-width: 0;
 }
