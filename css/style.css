@@ -22,6 +22,16 @@ body {
 /* header */
 header {
     background-color: rgb(182, 15, 15);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+header img {
+    width: 80px;
 }
 
 /* ordenação dos itens */
@@ -104,6 +114,20 @@ input[type=number] {
   color: white;
   border: none;
   border-radius: 5px;
+}
+
+/* estilo da pesquisa */
+.search-input {
+    width: 100%;
+    border: none;
+    border-radius: 30px;
+    padding: 5px;
+    margin-top: 10px;
+    text-align: center;
+}
+
+input::placeholder {
+  text-align: center;
 }
 
 /* estilo dos cards */
@@ -200,4 +224,69 @@ input[type=number] {
     width: 70px;
     height: auto;
     min-width: 0;
+}
+
+/* estilos do modal */
+
+/* Modal Overlay (fundo escuro transparente) */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Classe para esconder elementos via JS */
+.modal-overlay.hidden {
+    display: none;
+}
+
+/* Caixa principal do Modal */
+.modal {
+    background-color: #ffffff;
+    color: #333333;
+    padding: 20px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 450px;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* Botão de Fechar */
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+/* Estilo das Barras de Status (HP, ATK, etc.) */
+.stat-container {
+    margin: 8px 0;
+    text-align: left;
+}
+
+.stat-bar-background {
+    background-color: #e0e0e0;
+    border-radius: 6px;
+    height: 12px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.stat-bar-fill {
+    background-color: #4caf50;
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease;
 }

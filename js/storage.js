@@ -1,33 +1,47 @@
-export {isFavorite};
+// storage.js
 
-// pega os favoritos do localStorage
-function getFavorites() {
-    return JSON.parse(localStorage.getItem('favorites')) || [];
+class FavoriteManager {
+    constructor() {
+        this.storageKey = 'favorites';
+        // Ao instanciar a classe, já carregamos os favoritos para a memória
+        this.favorites = this.loadFavorites();
+    }
 
-}
+    // Método privado (convenção) apenas para ler do localStorage inicial
+    loadFavorites() {
+        const stored = localStorage.getItem(this.storageKey);
+        return stored ? JSON.parse(stored) : [];
+    }
 
-// salva os favoritos no localStorage
-function saveFavorites(list) {
-    localStorage.setItem('favorites', JSON.stringify(list));
-}
+    // Método para salvar no localStorage
+    saveFavorites() {
+        localStorage.setItem(this.storageKey, JSON.stringify(this.favorites));
+    }
 
-// adiciona ou remove um Pokémon dos favoritos
-function toggleFavorite(pokemon) {
-    const favorites = getFavorites();
-    const isCurrentlyFavorite = isFavorite(pokemon.id);
+    // Método principal de ação
+    toggleFavorite(pokemonId) {
+        let isNowFavorite = false;
 
-    if (isCurrentlyFavorite) {
-        const updatedFavorites = favorites.filter(p => p.id !== pokemon.id);
-        saveFavorites(updatedFavorites);
-    } else {
-        saveFavorites([...favorites, pokemon]);
+        if (this.favorites.includes(pokemonId)) {
+            // Remove da lista em memória
+            this.favorites = this.favorites.filter(id => id !== pokemonId);
+        } else {
+            // Adiciona na lista em memória
+            this.favorites.push(pokemonId);
+            isNowFavorite = true;
+        }
+
+        // Persiste a mudança no navegador
+        this.saveFavorites();
+        
+        return isNowFavorite;
+    }
+
+    // Checa rapidamente usando a lista que já está na memória
+    isFavorite(id) {
+        return this.favorites.includes(id);
     }
 }
 
-// verifica se um Pokémon é favorito
-function isFavorite(id) {
-    if (getFavorites().some(p => p.id === id)) {
-        return true;
-    }
-}
-
+// Exportamos uma instância pronta para uso
+export const favoriteManager = new FavoriteManager();

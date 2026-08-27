@@ -9,21 +9,36 @@
 <body>
     <header>
         <h1>Dexplorer</h1>
-        <img src="#" alt="Logo do Dexplorer">
+        <img src="assets/images/pokedex.png" alt="Logo do Dexplorer">
     </header>
     
     <main>
-        <div class="modal">
-            <div class="card-header">
-                        <p class="pokemon-name">${pokemon.name}</p>
-                        <p class="id">#${pokemon.id}</p>
-                    </div>
-                    
-        </div>
+        <!-- Dentro do <main>, antes ou depois do pokedex-container -->
 
         <div class="pokedex-container">
             <div class="search-container">
                 <input type="text" class="search-input" placeholder="Digite o nome ou ID do Pokémon">
+                <fieldset class="type-filter">
+                    <legend>Filtrar por tipo</legend>
+                    <label><input type="checkbox" class="type-filter-checkbox" value="normal"> Normal</label>
+                    <label><input type="checkbox" class="type-filter-checkbox" value="fire"> Fogo</label>
+                    <label><input type="checkbox" class="type-filter-checkbox" value="water"> Água</label>
+                    <label><input type="checkbox" class="type-filter-checkbox" value="grass"> Planta</label>
+                    <label><input type="checkbox" class="type-filter-checkbox" value="electric"> Elétrico</label>
+                    <label><input type="checkbox" class="type-filter-checkbox" value="ice"> Gelo</label>
+                    <label><input type="checkbox" class="type-filter-checkbox" value="fighting"> Lutador</label>
+                    <label><input type="checkbox" class="type-filter-checkbox" value="poison"> Venenoso</label>
+                    <label><input type="checkbox" class="type-filter-checkbox" value="ground"> Terra</label>
+                    <label><input type="checkbox" class="type-filter-checkbox" value="flying"> Voador</label>
+                    <label><input type="checkbox" class="type-filter-checkbox" value="psychic"> Psíquico</label>
+                    <label><input type="checkbox" class="type-filter-checkbox" value="bug"> Inseto</label>
+                    <label><input type="checkbox" class="type-filter-checkbox" value="rock"> Pedra</label>
+                    <label><input type="checkbox" class="type-filter-checkbox" value="ghost"> Fantasma</label>
+                    <label><input type="checkbox" class="type-filter-checkbox" value="dragon"> Dragão</label>
+                    <label><input type="checkbox" class="type-filter-checkbox" value="dark"> Sombrio</label>
+                    <option value="steel">Aço</option>
+                    <option value="fairy">Fada</option>
+                </datalist>
             </div>
 
             <!-- grid com os pokémon -->
@@ -52,6 +67,19 @@
             
             </div>
         </div>
+
+        <!-- estrutura do modal:
+
+        <div class="modal-overlay hidden">
+            <div class="modal">
+                <button class="modal-close">&times;</button>
+                <div class="modal-body">
+                </div>
+            </div>
+        </div> 
+
+        -->
+        
 
         <!-- paginação -->
         <div class="pagination-container">
