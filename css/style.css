@@ -3,6 +3,28 @@
     src: url('../assets/fonts/Pokemon\ Classic.ttf') format('truetype');
 }
 
+:root {
+  /* Cores dos Tipos de Pokémon */
+  --type-normal: #A8A77A;
+  --type-fire: #EE8130;
+  --type-water: #6390F0;
+  --type-electric: #F7D02C;
+  --type-grass: #7AC74C;
+  --type-ice: #96D9D6;
+  --type-fighting: #C22E28;
+  --type-poison: #A33EA1;
+  --type-ground: #E2BF65;
+  --type-flying: #A98FF3;
+  --type-psychic: #F95587;
+  --type-bug: #A6B91A;
+  --type-rock: #B6A136;
+  --type-ghost: #735797;
+  --type-dragon: #6F35FC;
+  --type-dark: #705746;
+  --type-steel: #B7B7CE;
+  --type-fairy: #D685AD;
+}
+
 /* style reset */
 * {
     margin: 0;
@@ -32,6 +54,62 @@ header {
 
 header img {
     width: 80px;
+}
+
+/* estilo do filtro */
+/* Estilização da caixa de filtros por tipo */
+.type-filter {
+    border: 2px solid #ffef13;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 15px auto;
+    max-width: 800px;
+    color: white;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.type-filter legend {
+    font-size: 0.8rem;
+    padding: 0 8px;
+    color: #ffef13;
+}
+
+.type-filter label {
+    font-size: 0.7rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+/* Botão de Filtro de Favoritos */
+.favorites-filter-btn {
+    background-color: #ffef13;
+    color: #000;
+    font-family: inherit;
+    font-size: 0.8rem;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 20px;
+    cursor: pointer;
+    margin: 10px 0;
+    transition: all 0.2s ease;
+}
+
+.favorites-filter-btn:hover {
+    transform: scale(1.05);
+}
+
+.favorites-filter-btn.active {
+    background-color: #ff4757;
+    color: white;
+    font-weight: bold;
 }
 
 /* ordenação dos itens */

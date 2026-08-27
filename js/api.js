@@ -62,4 +62,20 @@ export class PokeAPI {
             return [];
         }
     }
+
+    // Adicione dentro da classe PokeAPI no api.js
+
+    async getPokemonByType(typeName) {
+        try {
+            const response = await fetch(`${this.baseURL}type/${typeName}`);
+            if (!response.ok) return [];
+            const data = await response.json();
+            // Retorna a lista de objetos { name, url } dos Pokémon desse tipo
+            return data.pokemon.map(p => p.pokemon);
+        } catch (error) {
+            console.error(`Erro ao buscar Pokémon do tipo ${typeName}:`, error);
+            return [];
+        }
+    }
 }
+

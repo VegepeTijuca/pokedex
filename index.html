@@ -18,6 +18,12 @@
         <div class="pokedex-container">
             <div class="search-container">
                 <input type="text" class="search-input" placeholder="Digite o nome ou ID do Pokémon">
+                
+                <!-- Botão de Filtro dos Favoritos -->
+                <div class="favorites-filter-container">
+                    <button id="btn-favorites-filter" class="favorites-filter-btn">★ Meus Favoritos</button>
+                </div>
+
                 <fieldset class="type-filter">
                     <legend>Filtrar por tipo</legend>
                     <label><input type="checkbox" class="type-filter-checkbox" value="normal"> Normal</label>
@@ -36,9 +42,9 @@
                     <label><input type="checkbox" class="type-filter-checkbox" value="ghost"> Fantasma</label>
                     <label><input type="checkbox" class="type-filter-checkbox" value="dragon"> Dragão</label>
                     <label><input type="checkbox" class="type-filter-checkbox" value="dark"> Sombrio</label>
-                    <option value="steel">Aço</option>
-                    <option value="fairy">Fada</option>
-                </datalist>
+                    <label><input type="checkbox" class="type-filter-checkbox" value="steel"> Aço</label>
+                    <label><input type="checkbox" class="type-filter-checkbox" value="fairy"> Fada</label>
+                </fieldset>
             </div>
 
             <!-- grid com os pokémon -->
