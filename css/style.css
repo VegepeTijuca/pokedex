@@ -222,8 +222,7 @@ input::placeholder {
 }
 
 .favorites-filter-button.active {
-    color: white;
-    font-weight: bold;
+    color: rgb(4, 4, 4);
     z-index: 1000;
 }
 
