@@ -30,7 +30,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    
+    -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -135,8 +135,9 @@ input::placeholder {
     color: white;
     display: flex;
     flex-wrap: wrap;
+    justify-content: space-evenly;
+    align-items: center;
     gap: 10px;
-    justify-content: center;
 }
 
 .type-filter legend {
@@ -150,9 +151,10 @@ input::placeholder {
     cursor: pointer;
     display: flex;
     align-items: center;
+    min-width: 160px;
+    text-align: center;
+    display: flex;
     gap: 6px;
-    /* Cor do próprio tipo (variáveis --type-* do :root), aplicada via JS
-       na propriedade --type-color de cada label */
     background-color: var(--type-color, rgba(0, 0, 0, 0.2));
     color: #ffffff;
     font-weight: bold;
@@ -186,11 +188,11 @@ input::placeholder {
 
 /* estilo dos favoritos */
 .favorites-filter-button {
-    background-color: #ffef13;
+    background-color: #faef56;
+    border: 3px solid #76e7ce;
     color: #000;
     font-family: inherit;
     font-size: 0.8rem;
-    border: none;
     border-radius: 20px;
     padding: 10px 20px;
     cursor: pointer;
@@ -198,13 +200,31 @@ input::placeholder {
     transition: all 0.2s ease;
 }
 
+.favorites-filter-container {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.favorites-filter-container img {
+    position: absolute;
+    width: 130px;
+    right: -60px;
+    top: 48%;
+    transform: translateY(-40%);
+    z-index: 100;
+}
+
 .favorites-filter-button:hover {
     transform: scale(1.2);
+    z-index: 10000;
 }
 
 .favorites-filter-button.active {
     color: white;
     font-weight: bold;
+    z-index: 1000;
 }
 
 .no-favorites-image {
@@ -317,14 +337,18 @@ input[type=number] {
     padding-right: 4px;
     grid-column: 1 / span 2;
     grid-row: 1;
+    min-width: 0;
 }
 
 .pokemon-name {
     font-size: 0.75rem;
     font-weight: bold;
     color: white;
-    overflow: hidden;
+    display: block;
+    overflow: visible;
+    overflow-wrap: anywhere;
     word-break: break-word;
+    white-space: normal;
 }
 
 .id {
@@ -767,10 +791,85 @@ footer a:hover {
     width: 250px;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 760px) {
+    header {
+        gap: 8px;
+        padding: 12px 16px;
+        flex-wrap: wrap;
+    }
+
+    header h1 {
+        font-size: clamp(1.2rem, 4vw, 1.8rem);
+        letter-spacing: 1px;
+    }
+
+    .search-container {
+        padding-inline: 12px;
+    }
+
+    .search-input {
+        max-width: 100%;
+    }
+
+    .type-filter {
+        width: min(100%, 800px);
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .type-filter label {
+        font-size: 0.68rem;
+        padding: 5px 8px;
+    }
+
+    .pagination-container {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .pagination-container button {
+        width: 40px;
+        height: 40px;
+        padding: 8px;
+    }
+
+    .pagination-container input {
+        width: 48px;
+        height: 40px;
+    }
+
+    .card {
+        width: clamp(150px, 42vw, 200px);
+        height: 240px;
+    }
+
+    .favorite-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .favorites-panel {
+        width: min(300px, 85vw);
+    }
+
+    .modal-right {
+        width: 100%;
+        flex: 1 1 100%;
+    }
+
     .modal-body {
         flex-direction: column;
         align-items: center;
+    }
+
+    .stat-bar-background {
+        height: 16px;
+        border-radius: 8px;
+    }
+
+    .modal {
+        width: min(92vw, 600px);
+        padding: 20px 16px 16px;
     }
 }
 
@@ -799,7 +898,7 @@ footer a:hover {
 .stat-bar-background {
     background-color: #e0e0e0;
     border-radius: 6px;
-    height: 12px;
+    height: clamp(12px, 1.7vw, 18px);
     width: 100%;
     overflow: hidden;
 }
