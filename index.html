@@ -5,27 +5,37 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dexplorer</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
 </head>
 <body>
     <header>
         <h1>Dexplorer</h1>
-        <img src="assets/images/pokedex.png" alt="Logo do Dexplorer">
+        <img src="assets/images/pokedex.png" alt="Pokedex Logo">
     </header>
     
     <main>
-        <!-- Dentro do <main>, antes ou depois do pokedex-container -->
+        
+        <!-- painel lateral de favoritos -->
+        <div class="favorites-panel-backdrop"></div>
+        <aside class="favorites-panel">
+            <div class="favorites-panel-header">
+                <h2>Favoritos</h2>
+                <button class="favorites-panel-close">&times;</button>
+            </div>
+            <ul class="favorites-panel-list">
+                <!-- local onde os favoritos vão ser renderizados -->
+            </ul>
+        </aside>
 
         <div class="pokedex-container">
+
+            <!-- painel de pesquisa -->
             <div class="search-container">
                 <input type="text" class="search-input" placeholder="Digite o nome ou ID do Pokémon">
                 
-                <!-- Botão de Filtro dos Favoritos -->
-                <div class="favorites-filter-container">
-                    <button id="btn-favorites-filter" class="favorites-filter-btn">★ Meus Favoritos</button>
-                </div>
-
+                <!-- filtro por tipo -->
                 <fieldset class="type-filter">
-                    <legend>Filtrar por tipo</legend>
+                    <legend>Filtrar por tipo:</legend>
                     <label><input type="checkbox" class="type-filter-checkbox" value="normal"> Normal</label>
                     <label><input type="checkbox" class="type-filter-checkbox" value="fire"> Fogo</label>
                     <label><input type="checkbox" class="type-filter-checkbox" value="water"> Água</label>
@@ -45,6 +55,11 @@
                     <label><input type="checkbox" class="type-filter-checkbox" value="steel"> Aço</label>
                     <label><input type="checkbox" class="type-filter-checkbox" value="fairy"> Fada</label>
                 </fieldset>
+
+                <!-- botão dos favoritos -->
+                <div class="favorites-filter-container">
+                    <button id="btn-favorites-filter" class="favorites-filter-button">Favoritos</button>
+                </div>
             </div>
 
             <!-- grid com os pokémon -->
@@ -74,37 +89,58 @@
             </div>
         </div>
 
-        <!-- estrutura do modal:
-
+        <!-- estrutura do modal -->
         <div class="modal-overlay hidden">
             <div class="modal">
                 <button class="modal-close">&times;</button>
                 <div class="modal-body">
+                    <div class="modal-left">
+                        <div class="modal-header">
+                            <h2 class="modal-name"></h2>
+                            <span class="modal-id"></span>
+                        </div>
+                        <img class="modal-sprite" src="" alt="">
+                        <div class="modal-types"></div>
+                        <div class="modal-measurements">
+                            <span class="modal-height"></span>
+                            <span class="modal-weight"></span>
+                        </div>
+                        <button class="modal-cry-button">🔊 Ouvir cry</button>
+                        <audio class="modal-cry-audio"></audio>
+                        <div class="modal-abilities">
+                            <h3>Habilidades</h3>
+                            <ul class="modal-abilities-list"></ul>
+                        </div>
+                    </div>
+                    <div class="modal-right">
+                        <h3>Status</h3>
+                        <div class="modal-stats"></div>
+                    </div>
                 </div>
             </div>
-        </div> 
-
-        -->
+        </div>
         
 
         <!-- paginação -->
         <div class="pagination-container">
-            <div class="pagination-simple">
-                <!-- última página / páginas numeradas / input de página / próxima página -->
-                 <button class="pagination-first-page">&lt;&lt;</button>
-                <button class="pagination-previous-page">&lt;</button>
-                <input type="number" class="pagination-input"></input>
-                <button class="pagination-next-page">&gt;</button>
-                <button class="pagination-last-page pagination-button">&gt;&gt;</button>
-            </div>
-        </div>
+            <!-- primeira página /última página / input de página / próxima página / última página -->
+            <button class="pagination-first-page">&lt;&lt;</button>
+            <button class="pagination-previous-page">&lt;</button>
+            <input type="number" class="pagination-input"></input>
+            <span class="pagination-total"></span>
+            <button class="pagination-next-page">&gt;</button>
+            <button class="pagination-last-page pagination-button">&gt;&gt;</button>
 
-        
+        </div>
 
         <script type="module" src="js/api.js"></script>
         <script type="module" src="js/ui.js"></script>
         <script type="module" src="js/app.js"></script>
         <script type="module" src="js/storage.js"></script>
     </main>
+
+    <footer>
+        <p>Dados fornecidos pela <a href="https://pokeapi.co/docs/v2" target="_blank" rel="noopener">PokéAPI</a></p>
+    </footer>
 </body>
 </html>
