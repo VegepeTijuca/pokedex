@@ -4,25 +4,25 @@
 }
 
 :root {
-  /* Cores dos Tipos de Pokémon */
-  --type-normal: #A8A77A;
-  --type-fire: #EE8130;
-  --type-water: #6390F0;
-  --type-electric: #F7D02C;
-  --type-grass: #7AC74C;
-  --type-ice: #96D9D6;
-  --type-fighting: #C22E28;
-  --type-poison: #A33EA1;
-  --type-ground: #E2BF65;
-  --type-flying: #A98FF3;
-  --type-psychic: #F95587;
-  --type-bug: #A6B91A;
-  --type-rock: #B6A136;
-  --type-ghost: #735797;
-  --type-dragon: #6F35FC;
-  --type-dark: #705746;
-  --type-steel: #B7B7CE;
-  --type-fairy: #D685AD;
+  /* cores dos tipos de pokémon */
+    --type-normal: #A8A77A;
+    --type-fire: #EE8130;
+    --type-water: #6390F0;
+    --type-electric: #F7D02C;
+    --type-grass: #7AC74C;
+    --type-ice: #96D9D6;
+    --type-fighting: #C22E28;
+    --type-poison: #A33EA1;
+    --type-ground: #E2BF65;
+    --type-flying: #A98FF3;
+    --type-psychic: #F95587;
+    --type-bug: #A6B91A;
+    --type-rock: #B6A136;
+    --type-ghost: #735797;
+    --type-dragon: #6F35FC;
+    --type-dark: #705746;
+    --type-steel: #B7B7CE;
+    --type-fairy: #D685AD;
 }
 
 /* style reset */
@@ -34,8 +34,8 @@
 }
 
 body {
-    background-color: rgb(238, 238, 238);
-    font-family: pokemon, sans-serif;
+    background: linear-gradient(180deg, #efefef 0%, #e2e2e2 100%);
+    font-family: Arial, Helvetica, sans-serif;
     display: flex;
     flex-direction: column;
     text-align: center;
@@ -43,21 +43,89 @@ body {
 
 /* header */
 header {
-    background-color: rgb(182, 15, 15);
+    background: linear-gradient(135deg, rgb(198, 33, 33), rgb(150, 10, 10));
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 20px;
-    padding: 20px;
+    gap: 10px;
+    padding:15px;
     font-family: Arial, Helvetica, sans-serif;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    border-bottom: 4px solid #000000;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    color: #f0ff24;
+    text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.55);
+    letter-spacing: 2px;
 }
 
 header img {
     width: 80px;
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.4));
 }
 
-/* estilo do filtro */
-/* Estilização da caixa de filtros por tipo */
+/* ordenação dos itens */
+.pokedex-container {
+    background-color: rgb(64, 64, 64);
+    font-family: pokemon, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+    overflow: visible;
+    width: 100%;
+    max-width: 1800px;
+    margin: 0 auto;
+}
+
+/* container dos cards */
+.flex-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: 1600px;
+    gap: 20px;
+    padding: 20px;
+    overflow: visible;
+}
+
+/* estilos dos filtros */
+
+/* pesquisa */
+.search-container {
+    width: 100%;
+    padding: 18px 20px 4px;
+}
+
+.search-input {
+    width: 100%;
+    max-width: 500px;
+    border: none;
+    border-radius: 30px;
+    padding: 12px 20px;
+    margin: 0 auto 10px;
+    text-align: center;
+    font-size: 0.95rem;
+    font-family: Arial, Helvetica, sans-serif;
+    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.15);
+    display: block;
+    transition: box-shadow 0.2s ease;
+}
+
+.search-input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.932);
+}
+
+input::placeholder {
+    text-align: center;
+    color: #999999;
+}
+
+/* estilo da caixa de filtros por tipo */
 .type-filter {
     border: 2px solid #ffef13;
     border-radius: 12px;
@@ -82,14 +150,42 @@ header img {
     cursor: pointer;
     display: flex;
     align-items: center;
-    gap: 4px;
-    background-color: rgba(0, 0, 0, 0.2);
-    padding: 4px 8px;
-    border-radius: 6px;
+    gap: 6px;
+    /* Cor do próprio tipo (variáveis --type-* do :root), aplicada via JS
+       na propriedade --type-color de cada label */
+    background-color: var(--type-color, rgba(0, 0, 0, 0.2));
+    color: #ffffff;
+    font-weight: bold;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    padding: 5px 10px;
+    border-radius: 20px;
+    border: 2px solid transparent;
+    transition: transform 0.15s ease, border-color 0.15s ease;
 }
 
-/* Botão de Filtro de Favoritos */
-.favorites-filter-btn {
+.type-filter label:hover {
+    transform: translateY(-2px);
+}
+
+.type-filter label:has(.type-filter-checkbox:checked) {
+    border-color: #ffffff;
+    transform: scale(1.06);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.type-filter-checkbox {
+    accent-color: #ffffff;
+}
+
+.type-filter-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* estilo dos favoritos */
+.favorites-filter-button {
     background-color: #ffef13;
     color: #000;
     font-family: inherit;
@@ -102,32 +198,18 @@ header img {
     transition: all 0.2s ease;
 }
 
-.favorites-filter-btn:hover {
-    transform: scale(1.05);
+.favorites-filter-button:hover {
+    transform: scale(1.2);
 }
 
-.favorites-filter-btn.active {
-    background-color: #ff4757;
+.favorites-filter-button.active {
     color: white;
     font-weight: bold;
 }
 
-/* ordenação dos itens */
-.pokedex-container {
-    background-color: rgb(71, 71, 71);
-    font-family: pokemon, sans-serif;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
-
-.flex-container {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 20px;
-    padding: 20px;
+.no-favorites-image {
+    width: 150px;
+    margin-top: 10px;
 }
 
 /* estilo da paginação */
@@ -137,24 +219,25 @@ header img {
     justify-content: center;
     align-items: center;
     align-content: center;
-    background-color: rgb(198, 33, 33);
+    background: linear-gradient(135deg, rgb(217, 23, 23), rgb(150, 10, 10));
     gap: 10px;
-    padding: 10px;
+    padding: 12px;
 }
 
-.pagination-container div {
+.pagination-container {
     display: flex;
+    flex-direction: row;
     justify-content: center;
     align-items: center;
     align-content: center;
     gap: 10px;
 }
 
-.pagination-simple {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    align-content: center;
+.pagination-total {
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.85rem;
+    opacity: 0.85;
 }
 
 /* escondem setas do tipo number */
@@ -164,86 +247,91 @@ input::-webkit-inner-spin-button {
 }
 input[type=number] {
     -moz-appearance:textfield;
+    appearance: textfield;
 }
 
 .pagination-container button {
-  padding: 12px 12px;
-  cursor: pointer;
-  background: #ffef13;
-  border: none;
-  border-radius: 5px;
-  width: 50px;
-  height: 50px;
+    padding: 12px 12px;
+    cursor: pointer;
+    background: #41b000;
+    border: none;
+    border-radius: 50%;
+    font-weight: bold;
+    width: 46px;
+    height: 46px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.pagination-container button.active {
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 50%;
 }
 
 .pagination-container input {
     padding: 12px 12px;
     border: none;
-    border-radius: 5px;
+    border-radius: 10px;
     width: 50px;
-    height: 50px;
+    height: 46px;
     text-align: center;
     align-self: center;
-}
-
-
-.pagination-container button.active {
-  background: #007bff;
-  color: white;
-  border: none;
-  border-radius: 5px;
-}
-
-/* estilo da pesquisa */
-.search-input {
-    width: 100%;
-    border: none;
-    border-radius: 30px;
-    padding: 5px;
-    margin-top: 10px;
-    text-align: center;
-}
-
-input::placeholder {
-  text-align: center;
+    font-weight: bold;
 }
 
 /* estilo dos cards */
 .card {
-    background-color: rgb(178, 31, 31);
+    background: linear-gradient(160deg, rgb(189, 51, 51), rgb(146, 16, 16));
     display: grid;
-    border-radius: 10px;
+    border-radius: 12px;
+    border-top: 5px solid var(--card-accent, #ffef13);
     text-align: center;
     cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
     grid-template-columns: 1fr 1fr auto;
-    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-rows: 46px minmax(0, 1fr) 44px;
     width: 200px;
     height: 250px;
+
+    opacity: 0;
+    animation: cardEnter 0.4s ease forwards;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    position: relative;
+    z-index: 2;
+    transform: translateY(-12px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
 }
 
 /* estilo dos elementos dos cards */
-
 /* nome e id */
 .card-header {
     display: flex;
     flex-direction: column;
-    justify-content: start;
+    justify-content: center;
     text-align: start;
     padding-left: 10px;
+    padding-right: 4px;
     grid-column: 1 / span 2;
     grid-row: 1;
+    overflow: hidden;
 }
 
 .pokemon-name {
-    font-size: 1rem;
-    text-wrap: wrap;
+    font-size: 0.75rem;
     font-weight: bold;
     color: white;
+    overflow: hidden;
+    word-break: break-word;
 }
 
 .id {
-    font-size: 0.5rem;
-    color: rgb(0, 0, 0);
+    font-size: 0.55rem;
+    color: rgba(0, 0, 0, 0.7);
+    margin-top: 2px;
 }
 
 /* botão de favorito */
@@ -255,20 +343,166 @@ input::placeholder {
     justify-content: center;
 }
 
-.card button.favorite-button {
+.favorite-button {
     background: none;
     border: none;
     cursor: pointer;
 }
 
-.card button.favorite-button .favorite-icon {
-    width: 40px;
-    height: 40px;
+.favorite-icon {
+    width: 50px;
+    height: 50px;
+    transition: filter 0.2s ease-in-out;
 }
 
-.card button.favorite-button .favorite-icon.favorited {
-    
+.favorite-icon:hover {
+    filter: brightness(1.15);
 }
+
+/* --- Painel lateral de favoritos --- */
+.favorites-panel-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 1500;
+}
+
+.favorites-panel-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.favorites-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 300px;
+    max-width: 85vw;
+    height: 100vh;
+    background: #ffffff;
+    color: #333333;
+    box-shadow: -4px 0 15px rgba(0, 0, 0, 0.3);
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    z-index: 1600;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.favorites-panel.open {
+    transform: translateX(0);
+}
+
+.favorites-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    background: rgb(182, 15, 15);
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.favorites-panel-header h2 {
+    font-size: 1.1rem;
+}
+
+.favorites-panel-close {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 1.6rem;
+    cursor: pointer;
+    line-height: 1;
+    transition: transform 0.15s ease;
+}
+
+.favorites-panel-close:hover {
+    transform: scale(1.2);
+}
+
+.favorites-panel-list {
+    list-style: none;
+    overflow-y: auto;
+    flex: 1;
+    padding: 8px;
+}
+
+.favorites-panel-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.favorites-panel-item:hover {
+    background-color: #f0f0f0;
+    transform: translateX(-3px);
+}
+
+.favorites-panel-item.removing {
+    animation: favoritePanelItemOut 0.25s ease forwards;
+}
+
+.favorites-panel-sprite {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    flex-shrink: 0;
+    background: #eeeeee;
+    border-radius: 50%;
+    padding: 4px;
+    image-rendering: pixelated;
+    margin: 0;
+    transition: transform 0.2s ease;
+}
+
+.favorites-panel-item:hover .favorites-panel-sprite {
+    transform: translateX(-3px);
+}
+
+.favorites-panel-id {
+    font-size: 0.75rem;
+    color: #888888;
+    margin-top: 2px;
+}
+
+.favorites-panel-name {
+    flex: 1;
+    text-transform: capitalize;
+    font-size: 0.9rem;
+}
+
+.favorites-panel-remove {
+    background: none;
+    border: none;
+    color: #aa0000;
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 4px;
+    transition: transform 0.15s ease;
+}
+
+.favorites-panel-remove:hover {
+    transform: scale(1.3);
+}
+
+.favorites-panel-empty,
+.favorites-panel-loading {
+    text-align: center;
+    padding: 30px 14px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #666666;
+}
+
 
 /* imagem do pokémon */
 .pokemon-sprite {
@@ -284,16 +518,18 @@ input::placeholder {
     grid-row: 2;
 }
 
-/* tipos */
 .types-container {
     display: flex;
     flex-direction: row;
     justify-content: center;
     align-items: center;
     flex-shrink: 0;
+    flex-wrap: wrap;
+    background: rgba(26, 25, 29, 0.21);
     border-radius: 10px;
-    padding: 5px;
-    gap: 5px;
+    margin: 0 6px 6px;
+    padding: 4px;
+    gap: 4px;
     grid-column: 1 / -1;
     grid-row: 3;
 }
@@ -301,12 +537,17 @@ input::placeholder {
 .type-icon {
     width: 70px;
     height: auto;
+    max-height: 32px;
     min-width: 0;
+    object-fit: contain;
+    transition: transform 0.15s ease;
+}
+
+.type-icon:hover {
+    transform: scale(1.15);
 }
 
 /* estilos do modal */
-
-/* Modal Overlay (fundo escuro transparente) */
 .modal-overlay {
     position: fixed;
     top: 0;
@@ -317,27 +558,47 @@ input::placeholder {
     display: flex;
     justify-content: center;
     align-items: center;
-    z-index: 1000;
+    z-index: 1800;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
 }
 
-/* Classe para esconder elementos via JS */
 .modal-overlay.hidden {
-    display: none;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 }
 
-/* Caixa principal do Modal */
 .modal {
-    background-color: #ffffff;
+    transform: scale(0.9);
+    transition: transform 0.25s ease;
+}
+
+.modal-overlay.hidden .modal {
+    transform: scale(0.9);
+}
+
+.modal-overlay:not(.hidden) .modal {
+    transform: scale(1);
+}
+
+/* modal */
+.modal {
+    background-color: #fbfbfb;
     color: #333333;
-    padding: 20px;
+    padding: 25px 20px 20px;
     border-radius: 12px;
+    border-top: 6px solid var(--modal-accent, #ffef13);
     width: 90%;
-    max-width: 450px;
+    max-width: 600px;
+    max-height: 85vh;
+    overflow-y: auto;
     position: relative;
     box-shadow: 0 4px 15px rgba(0,0,0,0.3);
 }
 
-/* Botão de Fechar */
+/* botão de fechar */
 .modal-close {
     position: absolute;
     top: 10px;
@@ -346,9 +607,191 @@ input::placeholder {
     border: none;
     font-size: 1.8rem;
     cursor: pointer;
+    line-height: 1;
 }
 
-/* Estilo das Barras de Status (HP, ATK, etc.) */
+/* layout esquerda/direita do modal */
+.modal-body {
+    display: flex;
+    gap: 20px;
+    text-align: left;
+}
+
+.modal-left {
+    flex: 1 1 240px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.modal-right {
+    flex: 1 1 220px;
+}
+
+.modal-header {
+    text-align: center;
+}
+
+.modal-name {
+    text-transform: capitalize;
+    font-size: 1.4rem;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.modal-id {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.modal-sprite {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+}
+
+.modal-types {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+}
+
+.modal-measurements {
+    display: flex;
+    gap: 20px;
+    font-size: 0.85rem;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.modal-cry-button {
+    background: linear-gradient(135deg, rgb(253, 237, 24), rgb(255, 221, 27));
+    border: none;
+    border-radius: 20px;
+    padding: 8px 18px;
+    cursor: pointer;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.85rem;
+    transition: transform 0.15s ease;
+}
+
+.modal-cry-button:hover:not(:disabled) {
+    transform: scale(1.05);
+}
+
+.modal-cry-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.modal-abilities {
+    width: 100%;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.modal-abilities h3,
+.modal-right h3 {
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.modal-abilities-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+}
+
+.modal-abilities-list li {
+    background: #eeeeee;
+    border-radius: 12px;
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    text-transform: capitalize;
+}
+
+.stat-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    margin-bottom: 2px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* rodapé */
+footer {
+    padding: 16px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.75rem;
+    color: #777777;
+}
+
+footer a {
+    color: #b60f0f;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+.pagination-container button {
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.pagination-container button:hover {
+    transform: scale(1.08);
+}
+
+/* Estados de loading / erro / vazio na grid principal */
+.state-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 60px 20px;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    animation: cardEnter 0.3s ease forwards;
+}
+
+.state-subtext {
+    font-size: 0.8rem;
+    color: #cccccc;
+}
+
+.no-results-image {
+    width: 250px;
+}
+
+@media (max-width: 600px) {
+    .modal-body {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+@media (min-width: 1400px) {
+    .flex-container {
+        max-width: 1800px;
+        gap: 28px;
+    }
+
+    header h1 {
+        font-size: 2.2rem;
+    }
+
+    .type-filter,
+    .search-input {
+        max-width: 900px;
+    }
+}
+
+/* estilos da barra de status */
 .stat-container {
     margin: 8px 0;
     text-align: left;
@@ -366,5 +809,40 @@ input::placeholder {
     background-color: #4caf50;
     height: 100%;
     width: 0%;
-    transition: width 0.3s ease;
+    transition: width 0.6s ease;
 }
+
+.spinner {
+    width: 48px;
+    height: 48px;
+    border: 5px solid rgba(255, 255, 255, 0.2);
+    border-top-color: #ffef13;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+/* Animações */
+
+/* cards entrando na tela */
+@keyframes cardEnter {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* throbber */
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes favoritePanelItemOut {
+    to {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+}
+
+

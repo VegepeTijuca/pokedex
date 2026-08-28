@@ -1,47 +1,34 @@
-// storage.js
+const STORAGE_KEY = "pokemonFavorites";
 
-class FavoriteManager {
-    constructor() {
-        this.storageKey = 'favorites';
-        // Ao instanciar a classe, já carregamos os favoritos para a memória
-        this.favorites = this.loadFavorites();
-    }
-
-    // Método privado (convenção) apenas para ler do localStorage inicial
-    loadFavorites() {
-        const stored = localStorage.getItem(this.storageKey);
-        return stored ? JSON.parse(stored) : [];
-    }
-
-    // Método para salvar no localStorage
-    saveFavorites() {
-        localStorage.setItem(this.storageKey, JSON.stringify(this.favorites));
-    }
-
-    // Método principal de ação
-    toggleFavorite(pokemonId) {
-        let isNowFavorite = false;
-
-        if (this.favorites.includes(pokemonId)) {
-            // Remove da lista em memória
-            this.favorites = this.favorites.filter(id => id !== pokemonId);
-        } else {
-            // Adiciona na lista em memória
-            this.favorites.push(pokemonId);
-            isNowFavorite = true;
-        }
-
-        // Persiste a mudança no navegador
-        this.saveFavorites();
-        
-        return isNowFavorite;
-    }
-
-    // Checa rapidamente usando a lista que já está na memória
-    isFavorite(id) {
-        return this.favorites.includes(id);
-    }
+function getFavorites() {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    return stored ? JSON.parse(stored) : [];
 }
 
-// Exportamos uma instância pronta para uso
-export const favoriteManager = new FavoriteManager();
+function saveFavorites(favorites) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
+}
+
+function isFavorite(id) {
+    return getFavorites().some(p => p.id === id);
+}
+
+function toggleFavorite(pokemon) {
+    const id = typeof pokemon === "object" && pokemon !== null ? pokemon.id : pokemon;
+    const favorites = getFavorites();
+    const index = favorites.findIndex(p => p.id === id);
+    let isNowFavorite;
+
+    if (index >= 0) {
+        favorites.splice(index, 1);
+        isNowFavorite = false;
+    } else {
+        favorites.push(pokemon);
+        isNowFavorite = true;
+    }
+
+    saveFavorites(favorites);
+    return isNowFavorite;
+}
+
+export const favoriteManager = { getFavorites, saveFavorites, isFavorite, toggleFavorite };
