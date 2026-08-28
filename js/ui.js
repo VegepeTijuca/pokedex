@@ -1,9 +1,9 @@
 import { favoriteManager } from './storage.js';
 
 // pra animação de giro do fav button
-const FAST_SPIN_SPEED = 1600;
-const SLOW_SPIN_SPEED = 70;
-const DECEL_DURATION_MS = 900;
+const fastSpinSpeed = 1600;
+const slowSpinSpeed = 70;
+const decelDurationMs = 900;
 
 export class PokedexUI {
     constructor(apiInstance) {
@@ -44,13 +44,13 @@ export class PokedexUI {
             const delta = timestamp - state.lastTime;
             state.lastTime = timestamp;
 
-            let speed = SLOW_SPIN_SPEED;
+            let speed = slowSpinSpeed;
             if (fast) {
                 const elapsed = timestamp - state.startTime;
-                if (elapsed < DECEL_DURATION_MS) {
-                    const t = elapsed / DECEL_DURATION_MS;
+                if (elapsed < decelDurationMs) {
+                    const t = elapsed / decelDurationMs;
                     const eased = 1 - Math.pow(1 - t, 3);
-                    speed = FAST_SPIN_SPEED - (FAST_SPIN_SPEED - SLOW_SPIN_SPEED) * eased;
+                    speed = fastSpinSpeed - (fastSpinSpeed - slowSpinSpeed) * eased;
                 }
             }
 

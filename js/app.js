@@ -17,6 +17,7 @@ class PokedexApp {
         this.mode = 'browse';
         this.filteredList = [];
 
+        // atributos pra pesquisa não trocar os cards a cada letra
         this.searchDebounceTimer = null;
         this.renderToken = 0;
 
@@ -27,6 +28,7 @@ class PokedexApp {
         return this.mode === 'filtered';
     }
 
+    // calcula o total de páginas dependendo das correspondências
     getTotalPages() {
         return this.isFiltering
             ? Math.max(1, Math.ceil(this.filteredList.length / this.limit))
@@ -51,6 +53,7 @@ class PokedexApp {
         const myToken = ++this.renderToken;
         const totalPages = this.getTotalPages();
 
+        // impede que a paginação desça abaixo de 1 e suba acima do total
         if (page < 1) page = 1;
         if (page > totalPages) page = totalPages;
 
@@ -65,6 +68,7 @@ class PokedexApp {
             const offset = (page - 1) * this.limit;
             pageItems = await this.api.getPokemonList(offset, this.limit);
 
+            // interrompe a requisição antiga da pesquisa
             if (myToken !== this.renderToken) return;
 
             if (pageItems === null) {
@@ -92,11 +96,15 @@ class PokedexApp {
 
     async applyFilters() {
         const searchInput = document.querySelector('.search-input');
+
+        // se tiver valores na pesquisa, deixa minúsculo e tira espaços
         const searchTerm = searchInput ? searchInput.value.trim().toLowerCase() : "";
 
+        // pega os valores dos filtros marcados
         const checkedBoxes = Array.from(document.querySelectorAll('.type-filter-checkbox:checked'));
         const selectedTypes = checkedBoxes.map(cb => cb.value);
 
+        // volta à página 1 ao remover pesquisa e filtros
         if (searchTerm === "" && selectedTypes.length === 0) {
             this.mode = 'browse';
             this.filteredList = [];
