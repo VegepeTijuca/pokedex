@@ -12,17 +12,20 @@ Catálogo de Pokémon feito com HTML, CSS e JavaScript vanilla, consumindo a Pok
 - Painel lateral de favoritos
 - Estados de loading, erro de rede, busca sem resultado e favoritos vazios
 
-## Estrutura
+## Estrutura do Projeto
 
+```
 dexplorer/
 ├── index.html
-├── css/style.css
+├── css/
+│   └── style.css
 ├── js/
-│ ├── app.js # eventos, paginação, filtros
-│ ├── api.js # chamadas na PokéAPI
-│ ├── ui.js # renderização de cards, modal, favoritos
-│ └── storage.js # salva os favoritos no localStorage
-└── assets/
+│   ├── api.js       # Chamadas à PokéAPI
+│   ├── app.js       # Eventos principais, paginação e filtros
+│   ├── storage.js   # Gerenciamento de favoritos no localStorage
+│   └── ui.js        # Renderização de cards, modais e favoritos
+└── assets/          # Imagens e recursos estáticos
+```
 
 ## Rodando a aplicação
 
